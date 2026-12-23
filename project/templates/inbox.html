@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Inbox - Tidy Desk{% endblock %}
+{% block body %}
+<h1>Inbox</h1>
+<p class="sub">{{ recs|length }} message{{ '' if recs|length == 1 else 's' }} for {{ g.user.tenant_name }}.</p>
+<form class="row" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search customer, note or id" aria-label="Search">
+  <select name="cat" aria-label="Type"><option value="">All types</option>
+    {% for k, v in cats.items() %}<option value="{{ k }}" {{ 'selected' if k == cat }}>{{ v }}</option>{% endfor %}</select>
+  <button>Search</button>
+</form>
+<div class="card" style="padding:0;overflow:auto">
+<table>
+  <tr><th>ID</th><th>Customer</th><th>Note</th><th>Type</th>{% if g.user.role == 'owner' %}<th>Private code</th>{% endif %}</tr>
+  {% for r in recs %}
+  <tr><td><a href="{{ url_for('detail', rec_id=r.id) }}">{{ r.id }}</a></td><td>{{ r.customer }}</td><td>{{ r.note }}</td>
+      <td><span class="tag">{{ r.category_label }}</span></td>
+      {% if g.user.role == 'owner' %}<td><span class="code">{{ r.private_code }}</span></td>{% endif %}</tr>
+  {% else %}<tr><td colspan="5">Nothing matches.</td></tr>{% endfor %}
+</table></div>
+{% if g.user.role == 'owner' %}
+<div class="card"><h2>Add a message</h2>
+<form class="row" method="post" action="{{ url_for('new_record') }}">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <input name="customer" placeholder="Customer, e.g. Customer 101" required maxlength="60">
+  <input name="note" placeholder="Note" required maxlength="300" style="flex:2">
+  <button class="amber btn">Add</button>
+</form></div>
+{% else %}<p class="hint">Staff view: private codes are hidden. Ask an owner if you need one.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Overview - Tidy Desk{% endblock %}
+{% block body %}
+<h1>Overview</h1><p class="sub">Owners only &middot; {{ g.user.tenant_name }}</p>
+<div class="card stat"><div><b>{{ total }}</b>messages</div><div><b>{{ rows|length }}</b>types</div>
+  {% if top %}<div><b>{{ top[1] }}</b>most common: {{ top[0] }}</div>{% endif %}</div>
+<div class="card"><h2>Messages by type</h2>
+<table>{% for label, n in rows %}
+  <tr><td style="width:200px">{{ label }}</td><td><div class="bar" style="width:{{ (n / top[1] * 100)|round|int }}%"></div></td><td style="width:40px">{{ n }}</td></tr>
+{% endfor %}</table></div>
+<div class="card"><h2>Your team</h2>
+<table><tr><th>Email</th><th>Role</th></tr>{% for u in team %}<tr><td>{{ u.email }}</td><td><span class="badge {{ u.role }}">{{ u.role }}</span></td></tr>{% endfor %}</table></div>
+{% endblock %}

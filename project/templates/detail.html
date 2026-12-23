@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}{{ rec.id }} - Tidy Desk{% endblock %}
+{% block body %}
+<p><a href="{{ url_for('inbox') }}">&larr; Back to inbox</a></p>
+<h1>Message {{ rec.id }}</h1>
+<p class="sub">{{ rec.customer }}</p>
+<div class="card"><dl class="meta">
+  <dt>Customer</dt><dd>{{ rec.customer }}</dd>
+  <dt>Note</dt><dd>{{ rec.note }}</dd>
+  <dt>Type</dt><dd><span class="tag">{{ rec.category_label }}</span></dd>
+  <dt>Private code</dt><dd>{% if rec.private_code %}<span class="code">{{ rec.private_code }}</span>{% else %}<span class="masked">hidden for staff</span>{% endif %}</dd>
+</dl></div>
+<div class="card ai">
+  <h2>Assistant</h2>
+  {% if result %}
+    <p><span class="label">{{ 'STAND-IN, no model connected' if result.source == 'stand-in' else 'Claude' }}</span></p>
+    <p><b>Summary:</b> {{ result.summary }}</p>
+    <div class="reply"><b>Draft reply:</b><br>{{ result.draft_reply }}</div>
+    <p class="hint">Check the draft before you send it.</p>
+  {% else %}
+    <p class="hint">Summarise this note and draft a reply. Only the note text is used, never the customer or the private code.</p>
+    <form method="post" action="{{ url_for('assist', rec_id=rec.id) }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Summarise and draft reply</button></form>
+  {% endif %}
+</div>
+{% endblock %}

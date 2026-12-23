@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Tidy Desk{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+{% if g.user %}
+<header>
+  <div class="brand">Tidy<span>Desk</span></div>
+  <nav>
+    <a href="{{ url_for('inbox') }}" class="{{ 'on' if request.endpoint in ('inbox','detail','assist') }}">Inbox</a>
+    {% if g.user.role == 'owner' %}<a href="{{ url_for('overview') }}" class="{{ 'on' if request.endpoint == 'overview' }}">Overview</a>{% endif %}
+  </nav>
+  <div class="who">{{ g.user.tenant_name }} &middot; {{ g.user.email }}
+    <span class="badge {{ g.user.role }}">{{ g.user.role }}</span>
+    <form method="post" action="{{ url_for('logout') }}" style="margin:0"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>Log out</button></form>
+  </div>
+</header>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+</body></html>
