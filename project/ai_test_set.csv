@@ -1,0 +1,11 @@
+id,input,expected_answer,actual_answer,match,actual_draft_reply,source
+1,Needs a receipt.,receipt,receipt,yes,Of course. We will email your receipt today.,stand-in
+2,Asked about opening hours.,opening_hours,opening_hours,yes,"Our opening hours are listed on our website, and we are happy to confirm a time for you.",stand-in
+3,Wants a price list.,price_list,price_list,yes,Happy to help. Our current price list is attached.,stand-in
+4,Complained about waiting time.,complaint,complaint,yes,"Thank you for telling us, and sorry about the wait. We are looking into it and will follow up personally.",stand-in
+5,Asked to move the appointment.,reschedule,reschedule,yes,No problem. Please tell us two or three times that suit you and we will move your appointment.,stand-in
+6,Wants to cancel next week.,cancel,cancel,yes,We are sorry to see you go. Your booking will be cancelled; just let us know if you would like to come back.,stand-in
+7,Can you send the invoice for last month's lessons?,receipt,receipt,yes,Of course. We will email your receipt today.,stand-in
+8,What time do you close on Saturdays?,opening_hours,opening_hours,yes,"Our opening hours are listed on our website, and we are happy to confirm a time for you.",stand-in
+9,Please push my 4pm lesson to Friday.,reschedule,other,NO,Thanks for your message. A member of the team will get back to you shortly.,stand-in
+10,Unhappy about how long the queue took.,complaint,complaint,yes,"Thank you for telling us, and sorry about the wait. We are looking into it and will follow up personally.",stand-in

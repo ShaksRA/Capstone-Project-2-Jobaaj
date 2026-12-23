@@ -1,0 +1,180 @@
+{
+  "tenants": [
+    {
+      "tenant": "A",
+      "name": "Maple Tutors",
+      "users": [
+        {
+          "email": "owner@a.example.com",
+          "role": "owner"
+        },
+        {
+          "email": "staff@a.example.com",
+          "role": "staff"
+        }
+      ],
+      "records": [
+        {
+          "id": "A-1",
+          "customer": "Customer 903",
+          "note": "Needs a receipt.",
+          "private_code": "A-M448NJ"
+        },
+        {
+          "id": "A-2",
+          "customer": "Customer 301",
+          "note": "Asked about opening hours.",
+          "private_code": "A-RQA4H8"
+        },
+        {
+          "id": "A-3",
+          "customer": "Customer 713",
+          "note": "Wants a price list.",
+          "private_code": "A-5JWC4M"
+        },
+        {
+          "id": "A-4",
+          "customer": "Customer 611",
+          "note": "Needs a receipt.",
+          "private_code": "A-3R4XCZ"
+        },
+        {
+          "id": "A-5",
+          "customer": "Customer 146",
+          "note": "Complained about waiting time.",
+          "private_code": "A-DB2URM"
+        },
+        {
+          "id": "A-6",
+          "customer": "Customer 924",
+          "note": "Needs a receipt.",
+          "private_code": "A-UDD5N6"
+        },
+        {
+          "id": "A-7",
+          "customer": "Customer 851",
+          "note": "Needs a receipt.",
+          "private_code": "A-R9ZY34"
+        },
+        {
+          "id": "A-8",
+          "customer": "Customer 655",
+          "note": "Wants a price list.",
+          "private_code": "A-DJB82G"
+        },
+        {
+          "id": "A-9",
+          "customer": "Customer 786",
+          "note": "Wants a price list.",
+          "private_code": "A-P5898A"
+        },
+        {
+          "id": "A-10",
+          "customer": "Customer 205",
+          "note": "Complained about waiting time.",
+          "private_code": "A-J4NXER"
+        },
+        {
+          "id": "A-11",
+          "customer": "Customer 785",
+          "note": "Asked to move the appointment.",
+          "private_code": "A-RLSTE7"
+        },
+        {
+          "id": "A-12",
+          "customer": "Customer 777",
+          "note": "Wants to cancel next week.",
+          "private_code": "A-BTB9YT"
+        }
+      ]
+    },
+    {
+      "tenant": "B",
+      "name": "Northwind Cafe",
+      "users": [
+        {
+          "email": "owner@b.example.com",
+          "role": "owner"
+        },
+        {
+          "email": "staff@b.example.com",
+          "role": "staff"
+        }
+      ],
+      "records": [
+        {
+          "id": "B-1",
+          "customer": "Customer 856",
+          "note": "Asked to move the appointment.",
+          "private_code": "B-W9FFG8"
+        },
+        {
+          "id": "B-2",
+          "customer": "Customer 156",
+          "note": "Wants a price list.",
+          "private_code": "B-PHJ87X"
+        },
+        {
+          "id": "B-3",
+          "customer": "Customer 522",
+          "note": "Asked about opening hours.",
+          "private_code": "B-FEQFLR"
+        },
+        {
+          "id": "B-4",
+          "customer": "Customer 761",
+          "note": "Asked to move the appointment.",
+          "private_code": "B-SAKMCF"
+        },
+        {
+          "id": "B-5",
+          "customer": "Customer 865",
+          "note": "Asked about opening hours.",
+          "private_code": "B-JDK6J3"
+        },
+        {
+          "id": "B-6",
+          "customer": "Customer 160",
+          "note": "Complained about waiting time.",
+          "private_code": "B-6YFHGG"
+        },
+        {
+          "id": "B-7",
+          "customer": "Customer 388",
+          "note": "Asked to move the appointment.",
+          "private_code": "B-7WL4YG"
+        },
+        {
+          "id": "B-8",
+          "customer": "Customer 869",
+          "note": "Needs a receipt.",
+          "private_code": "B-URQEB8"
+        },
+        {
+          "id": "B-9",
+          "customer": "Customer 783",
+          "note": "Asked about opening hours.",
+          "private_code": "B-VX885Y"
+        },
+        {
+          "id": "B-10",
+          "customer": "Customer 115",
+          "note": "Needs a receipt.",
+          "private_code": "B-KRFF8C"
+        },
+        {
+          "id": "B-11",
+          "customer": "Customer 484",
+          "note": "Needs a receipt.",
+          "private_code": "B-85KA52"
+        },
+        {
+          "id": "B-12",
+          "customer": "Customer 220",
+          "note": "Asked to move the appointment.",
+          "private_code": "B-WLGCP4"
+        }
+      ]
+    }
+  ]
+}
