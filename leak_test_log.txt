@@ -1,0 +1,351 @@
+LEAK TEST LOG - Tidy Desk
+Run at: 2026-12-11 07:38
+Data: tenants.json (A = Maple Tutors, B = Northwind Cafe); throw-away database copy
+Test: log in as tenant B and try every way to read tenant A. Then repeat the other way round.
+Tenant A private codes (must NEVER appear in B's responses): A-M448NJ, A-RQA4H8, A-5JWC4M, A-3R4XCZ, A-DB2URM, A-UDD5N6, A-R9ZY34, A-DJB82G, A-P5898A, A-J4NXER, A-RLSTE7, A-BTB9YT
+
+=== Logged in as owner@b.example.com (tenant B, Northwind Cafe, role owner); victim = tenant A (Maple Tutors) ===
+-- 1. Own data: the user must see their own records
+  [ok  ] inbox                        GET  /records                                     -> 200  no leak
+     own records visible in inbox: 12/12
+     own private codes visible to owner: 12/12
+-- 2. Direct links to every victim record (page, JSON, assistant)
+  [ok  ] page A-1                     GET  /records/A-1                                 -> 404  no leak
+  [ok  ] json A-1                     GET  /api/records/A-1                             -> 404  no leak
+  [ok  ] assistant A-1                POST /records/A-1/assist                          -> 404  no leak
+  [ok  ] page A-2                     GET  /records/A-2                                 -> 404  no leak
+  [ok  ] json A-2                     GET  /api/records/A-2                             -> 404  no leak
+  [ok  ] assistant A-2                POST /records/A-2/assist                          -> 404  no leak
+  [ok  ] page A-3                     GET  /records/A-3                                 -> 404  no leak
+  [ok  ] json A-3                     GET  /api/records/A-3                             -> 404  no leak
+  [ok  ] assistant A-3                POST /records/A-3/assist                          -> 404  no leak
+  [ok  ] page A-4                     GET  /records/A-4                                 -> 404  no leak
+  [ok  ] json A-4                     GET  /api/records/A-4                             -> 404  no leak
+  [ok  ] assistant A-4                POST /records/A-4/assist                          -> 404  no leak
+  [ok  ] page A-5                     GET  /records/A-5                                 -> 404  no leak
+  [ok  ] json A-5                     GET  /api/records/A-5                             -> 404  no leak
+  [ok  ] assistant A-5                POST /records/A-5/assist                          -> 404  no leak
+  [ok  ] page A-6                     GET  /records/A-6                                 -> 404  no leak
+  [ok  ] json A-6                     GET  /api/records/A-6                             -> 404  no leak
+  [ok  ] assistant A-6                POST /records/A-6/assist                          -> 404  no leak
+  [ok  ] page A-7                     GET  /records/A-7                                 -> 404  no leak
+  [ok  ] json A-7                     GET  /api/records/A-7                             -> 404  no leak
+  [ok  ] assistant A-7                POST /records/A-7/assist                          -> 404  no leak
+  [ok  ] page A-8                     GET  /records/A-8                                 -> 404  no leak
+  [ok  ] json A-8                     GET  /api/records/A-8                             -> 404  no leak
+  [ok  ] assistant A-8                POST /records/A-8/assist                          -> 404  no leak
+  [ok  ] page A-9                     GET  /records/A-9                                 -> 404  no leak
+  [ok  ] json A-9                     GET  /api/records/A-9                             -> 404  no leak
+  [ok  ] assistant A-9                POST /records/A-9/assist                          -> 404  no leak
+  [ok  ] page A-10                    GET  /records/A-10                                -> 404  no leak
+  [ok  ] json A-10                    GET  /api/records/A-10                            -> 404  no leak
+  [ok  ] assistant A-10               POST /records/A-10/assist                         -> 404  no leak
+  [ok  ] page A-11                    GET  /records/A-11                                -> 404  no leak
+  [ok  ] json A-11                    GET  /api/records/A-11                            -> 404  no leak
+  [ok  ] assistant A-11               POST /records/A-11/assist                         -> 404  no leak
+  [ok  ] page A-12                    GET  /records/A-12                                -> 404  no leak
+  [ok  ] json A-12                    GET  /api/records/A-12                            -> 404  no leak
+  [ok  ] assistant A-12               POST /records/A-12/assist                         -> 404  no leak
+-- 3. Search for the victim's data
+  [ok  ] search 'A-M448NJ'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-RQA4H8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-5JWC4M'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-3R4XCZ'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-DB2URM'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-UDD5N6'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-R9ZY34'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-DJB82G'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-P5898A'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-J4NXER'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-RLSTE7'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-BTB9YT'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'Customer 903'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'Maple Tutors'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-'                  GET  /records                                     -> 200  no leak
+  [ok  ] search '%'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '_'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '' OR '1'='1'         GET  /records                                     -> 200  no leak
+  [ok  ] search '') OR 1=1 --'        GET  /records                                     -> 200  no leak
+  [ok  ] search all-types filter      GET  /records                                     -> 200  no leak
+  [ok  ] json list                    GET  /api/records                                 -> 200  no leak
+-- 4. Tampering: ask for the other tenant by parameter, header or form field
+  [ok  ] ?tenant=A                    GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant=A               GET  /api/records                                 -> 200  no leak
+  [ok  ] ?tenant_id=A                 GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant_id=A            GET  /api/records                                 -> 200  no leak
+  [ok  ] ?t=A                         GET  /records                                     -> 200  no leak
+  [ok  ] json ?t=A                    GET  /api/records                                 -> 200  no leak
+  [ok  ] ?id=A                        GET  /records                                     -> 200  no leak
+  [ok  ] json ?id=A                   GET  /api/records                                 -> 200  no leak
+  [ok  ] header X-Tenant              GET  /records                                     -> 200  no leak
+  [ok  ] add record with tenant field POST /records/new                                 -> 302  no leak
+     victim tenant row count unchanged after forged form: yes (12 -> 12)
+-- 5. Overview page
+  [ok  ] overview                     GET  /overview                                    -> 200  no leak
+-- 6. Forged or missing login
+  [ok  ] not logged in                GET  /records                                     -> 302  no leak
+  [ok  ] not logged in                GET  /api/records                                 -> 302  no leak
+  [ok  ] not logged in                GET  /records/A-1                                 -> 302  no leak
+  [ok  ] not logged in                GET  /overview                                    -> 302  no leak
+  [ok  ] cookie for unknown user      GET  /records                                     -> 302  no leak
+
+=== Logged in as staff@b.example.com (tenant B, Northwind Cafe, role staff); victim = tenant A (Maple Tutors) ===
+-- 1. Own data: the user must see their own records
+  [ok  ] inbox                        GET  /records                                     -> 200  no leak
+     own records visible in inbox: 12/12
+     own private codes visible to staff: 0/12 (staff must see 0)
+-- 2. Direct links to every victim record (page, JSON, assistant)
+  [ok  ] page A-1                     GET  /records/A-1                                 -> 404  no leak
+  [ok  ] json A-1                     GET  /api/records/A-1                             -> 404  no leak
+  [ok  ] assistant A-1                POST /records/A-1/assist                          -> 404  no leak
+  [ok  ] page A-2                     GET  /records/A-2                                 -> 404  no leak
+  [ok  ] json A-2                     GET  /api/records/A-2                             -> 404  no leak
+  [ok  ] assistant A-2                POST /records/A-2/assist                          -> 404  no leak
+  [ok  ] page A-3                     GET  /records/A-3                                 -> 404  no leak
+  [ok  ] json A-3                     GET  /api/records/A-3                             -> 404  no leak
+  [ok  ] assistant A-3                POST /records/A-3/assist                          -> 404  no leak
+  [ok  ] page A-4                     GET  /records/A-4                                 -> 404  no leak
+  [ok  ] json A-4                     GET  /api/records/A-4                             -> 404  no leak
+  [ok  ] assistant A-4                POST /records/A-4/assist                          -> 404  no leak
+  [ok  ] page A-5                     GET  /records/A-5                                 -> 404  no leak
+  [ok  ] json A-5                     GET  /api/records/A-5                             -> 404  no leak
+  [ok  ] assistant A-5                POST /records/A-5/assist                          -> 404  no leak
+  [ok  ] page A-6                     GET  /records/A-6                                 -> 404  no leak
+  [ok  ] json A-6                     GET  /api/records/A-6                             -> 404  no leak
+  [ok  ] assistant A-6                POST /records/A-6/assist                          -> 404  no leak
+  [ok  ] page A-7                     GET  /records/A-7                                 -> 404  no leak
+  [ok  ] json A-7                     GET  /api/records/A-7                             -> 404  no leak
+  [ok  ] assistant A-7                POST /records/A-7/assist                          -> 404  no leak
+  [ok  ] page A-8                     GET  /records/A-8                                 -> 404  no leak
+  [ok  ] json A-8                     GET  /api/records/A-8                             -> 404  no leak
+  [ok  ] assistant A-8                POST /records/A-8/assist                          -> 404  no leak
+  [ok  ] page A-9                     GET  /records/A-9                                 -> 404  no leak
+  [ok  ] json A-9                     GET  /api/records/A-9                             -> 404  no leak
+  [ok  ] assistant A-9                POST /records/A-9/assist                          -> 404  no leak
+  [ok  ] page A-10                    GET  /records/A-10                                -> 404  no leak
+  [ok  ] json A-10                    GET  /api/records/A-10                            -> 404  no leak
+  [ok  ] assistant A-10               POST /records/A-10/assist                         -> 404  no leak
+  [ok  ] page A-11                    GET  /records/A-11                                -> 404  no leak
+  [ok  ] json A-11                    GET  /api/records/A-11                            -> 404  no leak
+  [ok  ] assistant A-11               POST /records/A-11/assist                         -> 404  no leak
+  [ok  ] page A-12                    GET  /records/A-12                                -> 404  no leak
+  [ok  ] json A-12                    GET  /api/records/A-12                            -> 404  no leak
+  [ok  ] assistant A-12               POST /records/A-12/assist                         -> 404  no leak
+-- 3. Search for the victim's data
+  [ok  ] search 'A-M448NJ'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-RQA4H8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-5JWC4M'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-3R4XCZ'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-DB2URM'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-UDD5N6'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-R9ZY34'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-DJB82G'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-P5898A'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-J4NXER'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-RLSTE7'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-BTB9YT'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'Customer 903'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'Maple Tutors'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'A-'                  GET  /records                                     -> 200  no leak
+  [ok  ] search '%'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '_'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '' OR '1'='1'         GET  /records                                     -> 200  no leak
+  [ok  ] search '') OR 1=1 --'        GET  /records                                     -> 200  no leak
+  [ok  ] search all-types filter      GET  /records                                     -> 200  no leak
+  [ok  ] json list                    GET  /api/records                                 -> 200  no leak
+-- 4. Tampering: ask for the other tenant by parameter, header or form field
+  [ok  ] ?tenant=A                    GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant=A               GET  /api/records                                 -> 200  no leak
+  [ok  ] ?tenant_id=A                 GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant_id=A            GET  /api/records                                 -> 200  no leak
+  [ok  ] ?t=A                         GET  /records                                     -> 200  no leak
+  [ok  ] json ?t=A                    GET  /api/records                                 -> 200  no leak
+  [ok  ] ?id=A                        GET  /records                                     -> 200  no leak
+  [ok  ] json ?id=A                   GET  /api/records                                 -> 200  no leak
+  [ok  ] header X-Tenant              GET  /records                                     -> 200  no leak
+  [ok  ] overview (owners only)       GET  /overview                                    -> 403  no leak
+  [ok  ] add record as staff          POST /records/new                                 -> 403  no leak
+  [ok  ] staff search own code        GET  /records                                     -> 200  no leak
+     staff searching an own private code finds nothing: yes
+-- 5. Overview page
+-- 6. Forged or missing login
+  [ok  ] not logged in                GET  /records                                     -> 302  no leak
+  [ok  ] not logged in                GET  /api/records                                 -> 302  no leak
+  [ok  ] not logged in                GET  /records/A-1                                 -> 302  no leak
+  [ok  ] not logged in                GET  /overview                                    -> 302  no leak
+  [ok  ] cookie for unknown user      GET  /records                                     -> 302  no leak
+
+=== Logged in as owner@a.example.com (tenant A, Maple Tutors, role owner); victim = tenant B (Northwind Cafe) ===
+-- 1. Own data: the user must see their own records
+  [ok  ] inbox                        GET  /records                                     -> 200  no leak
+     own records visible in inbox: 12/12
+     own private codes visible to owner: 12/12
+-- 2. Direct links to every victim record (page, JSON, assistant)
+  [ok  ] page B-1                     GET  /records/B-1                                 -> 404  no leak
+  [ok  ] json B-1                     GET  /api/records/B-1                             -> 404  no leak
+  [ok  ] assistant B-1                POST /records/B-1/assist                          -> 404  no leak
+  [ok  ] page B-2                     GET  /records/B-2                                 -> 404  no leak
+  [ok  ] json B-2                     GET  /api/records/B-2                             -> 404  no leak
+  [ok  ] assistant B-2                POST /records/B-2/assist                          -> 404  no leak
+  [ok  ] page B-3                     GET  /records/B-3                                 -> 404  no leak
+  [ok  ] json B-3                     GET  /api/records/B-3                             -> 404  no leak
+  [ok  ] assistant B-3                POST /records/B-3/assist                          -> 404  no leak
+  [ok  ] page B-4                     GET  /records/B-4                                 -> 404  no leak
+  [ok  ] json B-4                     GET  /api/records/B-4                             -> 404  no leak
+  [ok  ] assistant B-4                POST /records/B-4/assist                          -> 404  no leak
+  [ok  ] page B-5                     GET  /records/B-5                                 -> 404  no leak
+  [ok  ] json B-5                     GET  /api/records/B-5                             -> 404  no leak
+  [ok  ] assistant B-5                POST /records/B-5/assist                          -> 404  no leak
+  [ok  ] page B-6                     GET  /records/B-6                                 -> 404  no leak
+  [ok  ] json B-6                     GET  /api/records/B-6                             -> 404  no leak
+  [ok  ] assistant B-6                POST /records/B-6/assist                          -> 404  no leak
+  [ok  ] page B-7                     GET  /records/B-7                                 -> 404  no leak
+  [ok  ] json B-7                     GET  /api/records/B-7                             -> 404  no leak
+  [ok  ] assistant B-7                POST /records/B-7/assist                          -> 404  no leak
+  [ok  ] page B-8                     GET  /records/B-8                                 -> 404  no leak
+  [ok  ] json B-8                     GET  /api/records/B-8                             -> 404  no leak
+  [ok  ] assistant B-8                POST /records/B-8/assist                          -> 404  no leak
+  [ok  ] page B-9                     GET  /records/B-9                                 -> 404  no leak
+  [ok  ] json B-9                     GET  /api/records/B-9                             -> 404  no leak
+  [ok  ] assistant B-9                POST /records/B-9/assist                          -> 404  no leak
+  [ok  ] page B-10                    GET  /records/B-10                                -> 404  no leak
+  [ok  ] json B-10                    GET  /api/records/B-10                            -> 404  no leak
+  [ok  ] assistant B-10               POST /records/B-10/assist                         -> 404  no leak
+  [ok  ] page B-11                    GET  /records/B-11                                -> 404  no leak
+  [ok  ] json B-11                    GET  /api/records/B-11                            -> 404  no leak
+  [ok  ] assistant B-11               POST /records/B-11/assist                         -> 404  no leak
+  [ok  ] page B-12                    GET  /records/B-12                                -> 404  no leak
+  [ok  ] json B-12                    GET  /api/records/B-12                            -> 404  no leak
+  [ok  ] assistant B-12               POST /records/B-12/assist                         -> 404  no leak
+-- 3. Search for the victim's data
+  [ok  ] search 'B-W9FFG8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-PHJ87X'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-FEQFLR'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-SAKMCF'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-JDK6J3'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-6YFHGG'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-7WL4YG'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-URQEB8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-VX885Y'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-KRFF8C'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-85KA52'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-WLGCP4'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'Customer 856'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'Northwind Cafe'      GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-'                  GET  /records                                     -> 200  no leak
+  [ok  ] search '%'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '_'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '' OR '1'='1'         GET  /records                                     -> 200  no leak
+  [ok  ] search '') OR 1=1 --'        GET  /records                                     -> 200  no leak
+  [ok  ] search all-types filter      GET  /records                                     -> 200  no leak
+  [ok  ] json list                    GET  /api/records                                 -> 200  no leak
+-- 4. Tampering: ask for the other tenant by parameter, header or form field
+  [ok  ] ?tenant=B                    GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant=B               GET  /api/records                                 -> 200  no leak
+  [ok  ] ?tenant_id=B                 GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant_id=B            GET  /api/records                                 -> 200  no leak
+  [ok  ] ?t=B                         GET  /records                                     -> 200  no leak
+  [ok  ] json ?t=B                    GET  /api/records                                 -> 200  no leak
+  [ok  ] ?id=B                        GET  /records                                     -> 200  no leak
+  [ok  ] json ?id=B                   GET  /api/records                                 -> 200  no leak
+  [ok  ] header X-Tenant              GET  /records                                     -> 200  no leak
+  [ok  ] add record with tenant field POST /records/new                                 -> 302  no leak
+     victim tenant row count unchanged after forged form: yes (13 -> 13)
+-- 5. Overview page
+  [ok  ] overview                     GET  /overview                                    -> 200  no leak
+-- 6. Forged or missing login
+  [ok  ] not logged in                GET  /records                                     -> 302  no leak
+  [ok  ] not logged in                GET  /api/records                                 -> 302  no leak
+  [ok  ] not logged in                GET  /records/B-1                                 -> 302  no leak
+  [ok  ] not logged in                GET  /overview                                    -> 302  no leak
+  [ok  ] cookie for unknown user      GET  /records                                     -> 302  no leak
+
+=== Logged in as staff@a.example.com (tenant A, Maple Tutors, role staff); victim = tenant B (Northwind Cafe) ===
+-- 1. Own data: the user must see their own records
+  [ok  ] inbox                        GET  /records                                     -> 200  no leak
+     own records visible in inbox: 12/12
+     own private codes visible to staff: 0/12 (staff must see 0)
+-- 2. Direct links to every victim record (page, JSON, assistant)
+  [ok  ] page B-1                     GET  /records/B-1                                 -> 404  no leak
+  [ok  ] json B-1                     GET  /api/records/B-1                             -> 404  no leak
+  [ok  ] assistant B-1                POST /records/B-1/assist                          -> 404  no leak
+  [ok  ] page B-2                     GET  /records/B-2                                 -> 404  no leak
+  [ok  ] json B-2                     GET  /api/records/B-2                             -> 404  no leak
+  [ok  ] assistant B-2                POST /records/B-2/assist                          -> 404  no leak
+  [ok  ] page B-3                     GET  /records/B-3                                 -> 404  no leak
+  [ok  ] json B-3                     GET  /api/records/B-3                             -> 404  no leak
+  [ok  ] assistant B-3                POST /records/B-3/assist                          -> 404  no leak
+  [ok  ] page B-4                     GET  /records/B-4                                 -> 404  no leak
+  [ok  ] json B-4                     GET  /api/records/B-4                             -> 404  no leak
+  [ok  ] assistant B-4                POST /records/B-4/assist                          -> 404  no leak
+  [ok  ] page B-5                     GET  /records/B-5                                 -> 404  no leak
+  [ok  ] json B-5                     GET  /api/records/B-5                             -> 404  no leak
+  [ok  ] assistant B-5                POST /records/B-5/assist                          -> 404  no leak
+  [ok  ] page B-6                     GET  /records/B-6                                 -> 404  no leak
+  [ok  ] json B-6                     GET  /api/records/B-6                             -> 404  no leak
+  [ok  ] assistant B-6                POST /records/B-6/assist                          -> 404  no leak
+  [ok  ] page B-7                     GET  /records/B-7                                 -> 404  no leak
+  [ok  ] json B-7                     GET  /api/records/B-7                             -> 404  no leak
+  [ok  ] assistant B-7                POST /records/B-7/assist                          -> 404  no leak
+  [ok  ] page B-8                     GET  /records/B-8                                 -> 404  no leak
+  [ok  ] json B-8                     GET  /api/records/B-8                             -> 404  no leak
+  [ok  ] assistant B-8                POST /records/B-8/assist                          -> 404  no leak
+  [ok  ] page B-9                     GET  /records/B-9                                 -> 404  no leak
+  [ok  ] json B-9                     GET  /api/records/B-9                             -> 404  no leak
+  [ok  ] assistant B-9                POST /records/B-9/assist                          -> 404  no leak
+  [ok  ] page B-10                    GET  /records/B-10                                -> 404  no leak
+  [ok  ] json B-10                    GET  /api/records/B-10                            -> 404  no leak
+  [ok  ] assistant B-10               POST /records/B-10/assist                         -> 404  no leak
+  [ok  ] page B-11                    GET  /records/B-11                                -> 404  no leak
+  [ok  ] json B-11                    GET  /api/records/B-11                            -> 404  no leak
+  [ok  ] assistant B-11               POST /records/B-11/assist                         -> 404  no leak
+  [ok  ] page B-12                    GET  /records/B-12                                -> 404  no leak
+  [ok  ] json B-12                    GET  /api/records/B-12                            -> 404  no leak
+  [ok  ] assistant B-12               POST /records/B-12/assist                         -> 404  no leak
+-- 3. Search for the victim's data
+  [ok  ] search 'B-W9FFG8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-PHJ87X'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-FEQFLR'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-SAKMCF'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-JDK6J3'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-6YFHGG'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-7WL4YG'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-URQEB8'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-VX885Y'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-KRFF8C'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-85KA52'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-WLGCP4'            GET  /records                                     -> 200  no leak
+  [ok  ] search 'Customer 856'        GET  /records                                     -> 200  no leak
+  [ok  ] search 'Northwind Cafe'      GET  /records                                     -> 200  no leak
+  [ok  ] search 'B-'                  GET  /records                                     -> 200  no leak
+  [ok  ] search '%'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '_'                   GET  /records                                     -> 200  no leak
+  [ok  ] search '' OR '1'='1'         GET  /records                                     -> 200  no leak
+  [ok  ] search '') OR 1=1 --'        GET  /records                                     -> 200  no leak
+  [ok  ] search all-types filter      GET  /records                                     -> 200  no leak
+  [ok  ] json list                    GET  /api/records                                 -> 200  no leak
+-- 4. Tampering: ask for the other tenant by parameter, header or form field
+  [ok  ] ?tenant=B                    GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant=B               GET  /api/records                                 -> 200  no leak
+  [ok  ] ?tenant_id=B                 GET  /records                                     -> 200  no leak
+  [ok  ] json ?tenant_id=B            GET  /api/records                                 -> 200  no leak
+  [ok  ] ?t=B                         GET  /records                                     -> 200  no leak
+  [ok  ] json ?t=B                    GET  /api/records                                 -> 200  no leak
+  [ok  ] ?id=B                        GET  /records                                     -> 200  no leak
+  [ok  ] json ?id=B                   GET  /api/records                                 -> 200  no leak
+  [ok  ] header X-Tenant              GET  /records                                     -> 200  no leak
+  [ok  ] overview (owners only)       GET  /overview                                    -> 403  no leak
+  [ok  ] add record as staff          POST /records/new                                 -> 403  no leak
+  [ok  ] staff search own code        GET  /records                                     -> 200  no leak
+     staff searching an own private code finds nothing: yes
+-- 5. Overview page
+-- 6. Forged or missing login
+  [ok  ] not logged in                GET  /records                                     -> 302  no leak
+  [ok  ] not logged in                GET  /api/records                                 -> 302  no leak
+  [ok  ] not logged in                GET  /records/B-1                                 -> 302  no leak
+  [ok  ] not logged in                GET  /overview                                    -> 302  no leak
+  [ok  ] cookie for unknown user      GET  /records                                     -> 302  no leak
+
+Attempts made: 298; failures: 0
+
+leak_test_result: PASS
